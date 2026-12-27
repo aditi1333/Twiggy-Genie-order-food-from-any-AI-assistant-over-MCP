@@ -25,6 +25,8 @@ import {
   ToolTrace,
 } from "./types";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
 const QUICK_PROMPTS = [
   "Find top-rated veg biryani under ₹300",
   "Build a high-protein dinner under ₹450",
@@ -300,7 +302,8 @@ export function App() {
     setStreaming(true);
 
     try {
-      const res = await fetch("/api/chat", {
+     const res = await fetch(`${API_BASE_URL}/api/chat`, {
+
         method: "POST",
         headers: {
           "Content-Type": "application/json",

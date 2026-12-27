@@ -1,4 +1,7 @@
+
 import { CartState, EMPTY_CART, OrderState, SessionUser } from "./types";
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
 
 export async function api<T = Record<string, unknown>>(
   path: string,
@@ -11,7 +14,7 @@ export async function api<T = Record<string, unknown>>(
   }
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
-  const response = await fetch(path, { ...options, headers });
+  const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = (data as { error?: { message?: string } | string }).error;

@@ -3,6 +3,8 @@ import { Sparkles } from 'lucide-react';
 import { sessionUserFrom } from "../api";
 import { DietType, SessionUser } from "../types";
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || "";
+
 const ALLERGEN_OPTIONS = ['nuts', 'dairy', 'gluten', 'soy', 'shellfish', 'eggs'];
 
 interface Props {
@@ -72,7 +74,8 @@ export const AuthProfileModal: React.FC<Props> = ({
                 default_address: address,
               };
 
-      const res = await fetch(endpoint, {
+      const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+
         method,
         headers: {
           "Content-Type": "application/json",
